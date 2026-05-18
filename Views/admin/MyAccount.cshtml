@@ -1,0 +1,116 @@
+﻿@model Niezken.Models.User
+
+@{
+    ViewData["Title"] = "My Account";
+    Layout = "_AdminLayout";
+}
+
+<div class="container mt-4">
+
+    <!-- ===================== PAGE TITLE ===================== -->
+    <h2 class="text-primary mb-4">My Account</h2>
+
+    <div class="row">
+
+        <!-- ===================== LEFT SIDE: USER PROFILE CARD ===================== -->
+        <div class="col-md-4">
+
+            <div class="card shadow text-center p-3">
+
+                <!-- Profile image (static for now) -->
+                <img src="/image/admin.jfif"
+                     width="120"
+                     class="rounded-circle mx-auto mb-3" />
+
+                <!-- Full name -->
+                <h4>@Model.FirstName @Model.LastName</h4>
+
+                <!-- User role -->
+                <p class="text-muted">@Model.Role</p>
+
+                <!-- Email -->
+                <p>@Model.Email</p>
+
+            </div>
+
+        </div>
+
+        <!-- ===================== RIGHT SIDE ===================== -->
+        <div class="col-md-8">
+
+            <!-- ===================== EDIT PROFILE ===================== -->
+            <div class="card shadow p-4 mb-4">
+
+                <h4>Edit Profile</h4>
+
+                <!-- Form to update user profile -->
+                <form asp-action="EditProfile" method="post">
+
+                    <!-- Hidden ID (used to identify user in backend) -->
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="row">
+
+                        <!-- First Name -->
+                        <div class="col-md-6">
+                            <label>First Name</label>
+                            <input asp-for="FirstName" class="form-control" />
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="col-md-6">
+                            <label>Last Name</label>
+                            <input asp-for="LastName" class="form-control" />
+                        </div>
+
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mt-3">
+                        <label>Email</label>
+                        <input asp-for="Email" class="form-control" />
+                    </div>
+
+                    <!-- Submit button -->
+                    <button class="btn btn-primary mt-3">
+                        Update Profile
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- ===================== CHANGE PASSWORD ===================== -->
+            <div class="card shadow p-4">
+
+                <h4>Change Password</h4>
+
+                <!-- Form to update password -->
+                <form asp-action="ChangePassword" method="post">
+
+                    <!-- Hidden user ID -->
+                    <input type="hidden" name="id" value="@Model.Id" />
+
+                    <!-- New password input -->
+                    <div class="mb-3">
+                        <label>New Password</label>
+                        <input type="password"
+                               name="newPassword"
+                               class="form-control"
+                               required />
+                    </div>
+
+                    <!-- Submit button -->
+                    <button class="btn btn-danger">
+                        Update Password
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

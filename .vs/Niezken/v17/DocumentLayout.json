@@ -1,0 +1,992 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\admin\\reports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\admin\\reports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\controllers\\admincontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:controllers\\admincontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\admin\\admindashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\admin\\admindashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\booking\\bookingform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\booking\\bookingform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\admin\\userbookings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\admin\\userbookings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\admin\\manageports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\admin\\manageports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\admin\\users.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\admin\\users.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\models\\port.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:models\\port.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\models\\bookingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:models\\bookingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\models\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:models\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\models\\activitylog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:models\\activitylog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\admin\\editship.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\admin\\editship.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\admin\\createship.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\admin\\createship.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\admin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\admin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\home\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\home\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\home\\outlets.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\home\\outlets.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\home\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\home\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\home\\forgot.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\home\\forgot.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\home\\faq.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\home\\faq.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\home\\accommodationdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\home\\accommodationdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\home\\accommodation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\home\\accommodation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\booking\\booknow.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\booking\\booknow.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\booking\\confirmation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\booking\\confirmation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\booking\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\booking\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\admin\\myaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\admin\\myaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\admin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\admin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\admin\\activitylogs.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\admin\\activitylogs.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\admin\\accommodationpricing.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\admin\\accommodationpricing.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\admin\\accommodation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\admin\\accommodation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\admin\\_bookingdetailspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\admin\\_bookingdetailspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\models\\shipviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:models\\shipviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\models\\ship.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:models\\ship.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\models\\routes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:models\\routes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\models\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:models\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\models\\accommodation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:models\\accommodation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\data\\dbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:data\\dbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\user\\editprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\user\\editprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\views\\user\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:views\\user\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\sqlquery1.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:sqlquery1.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Ports.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Accommodations.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Users.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Ships.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.PassengerDetail.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Route.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Bookings.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.ActivityLogs.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\sqlquery2.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:sqlquery2.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|c:\\users\\aspire\\downloads\\seaphaerys-main (3)\\seaphaerys-main (1)\\seaphaerys-main\\niezken\\migrations\\20260327022424_updatedb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E27209C-03C9-4190-92C9-BC988EA04428}|Niezken.csproj|solutionrelative:migrations\\20260327022424_updatedb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Reports.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\Reports.cshtml",
+              "RelativeDocumentMoniker": "Views\\admin\\Reports.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\Reports.cshtml",
+              "RelativeToolTip": "Views\\admin\\Reports.cshtml",
+              "ViewState": "AgIAAFoBAAAAAAAAAAAAAHEBAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-26T20:06:53.933Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AdminDashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\AdminDashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\admin\\AdminDashboard.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\AdminDashboard.cshtml",
+              "RelativeToolTip": "Views\\admin\\AdminDashboard.cshtml",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAwwAoBAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T00:48:19.169Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Users.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\Users.cshtml",
+              "RelativeDocumentMoniker": "Views\\admin\\Users.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\Users.cshtml",
+              "RelativeToolTip": "Views\\admin\\Users.cshtml",
+              "ViewState": "AgIAAJMAAAAAAAAAAAAQwK8AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T00:59:16.713Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ManagePorts.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\ManagePorts.cshtml",
+              "RelativeDocumentMoniker": "Views\\admin\\ManagePorts.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\ManagePorts.cshtml",
+              "RelativeToolTip": "Views\\admin\\ManagePorts.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPwBAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-26T09:12:40.548Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "UserBookings.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\UserBookings.cshtml",
+              "RelativeDocumentMoniker": "Views\\admin\\UserBookings.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\UserBookings.cshtml",
+              "RelativeToolTip": "Views\\admin\\UserBookings.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T00:59:12.598Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "BookingForm.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Booking\\BookingForm.cshtml",
+              "RelativeDocumentMoniker": "Views\\Booking\\BookingForm.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Booking\\BookingForm.cshtml",
+              "RelativeToolTip": "Views\\Booking\\BookingForm.cshtml",
+              "ViewState": "AgIAAGQDAAAAAAAAAAAwwIsDAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-27T00:10:05.446Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-26T09:10:49.319Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AdminControllers.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Controllers\\AdminControllers.cs",
+              "RelativeDocumentMoniker": "Controllers\\AdminControllers.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Controllers\\AdminControllers.cs",
+              "RelativeToolTip": "Controllers\\AdminControllers.cs",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAYwDwAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-26T09:14:16.602Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Port.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\Port.cs",
+              "RelativeDocumentMoniker": "Models\\Port.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\Port.cs",
+              "RelativeToolTip": "Models\\Port.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-26T09:07:58.404Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "BookingViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\BookingViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\BookingViewModel.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\BookingViewModel.cs",
+              "RelativeToolTip": "Models\\BookingViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T01:09:29.087Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Booking.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\Booking.cs",
+              "RelativeDocumentMoniker": "Models\\Booking.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\Booking.cs",
+              "RelativeToolTip": "Models\\Booking.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAAwAYAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T01:09:30.57Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ActivityLog.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\ActivityLog.cs",
+              "RelativeDocumentMoniker": "Models\\ActivityLog.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\ActivityLog.cs",
+              "RelativeToolTip": "Models\\ActivityLog.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T01:15:47.78Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "EditShip.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\EditShip.cshtml",
+              "RelativeDocumentMoniker": "Views\\admin\\EditShip.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\EditShip.cshtml",
+              "RelativeToolTip": "Views\\admin\\EditShip.cshtml",
+              "ViewState": "AgIAANcAAAAAAAAAAAAAAMIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-26T09:11:09.34Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T02:59:05.956Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "faq.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\faq.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\faq.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\faq.cshtml",
+              "RelativeToolTip": "Views\\Home\\faq.cshtml",
+              "ViewState": "AgIAADoBAAAAAAAAAAAYwFwBAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T02:56:39.276Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Login.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\Login.cshtml",
+              "RelativeToolTip": "Views\\Home\\Login.cshtml",
+              "ViewState": "AgIAAMEAAAAAAAAAAAAYwKIAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T02:59:14.579Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Outlets.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\Outlets.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Outlets.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\Outlets.cshtml",
+              "RelativeToolTip": "Views\\Home\\Outlets.cshtml",
+              "ViewState": "AgIAAJcAAAAAAAAAAAAYwL8AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T03:01:07.821Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAN0BAAAAAAAAAAAAABkAAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T03:02:48.383Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T03:03:02.572Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\admin\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\Edit.cshtml",
+              "RelativeToolTip": "Views\\admin\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEkAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T00:52:21.582Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "CreateShip.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\CreateShip.cshtml",
+              "RelativeDocumentMoniker": "Views\\admin\\CreateShip.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\CreateShip.cshtml",
+              "RelativeToolTip": "Views\\admin\\CreateShip.cshtml",
+              "ViewState": "AgIAAMoAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-26T09:09:47.642Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AgIAAEIBAAAAAAAAAAAAAFgBAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-26T09:17:22.184Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Contact.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\Contact.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Contact.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\Contact.cshtml",
+              "RelativeToolTip": "Views\\Home\\Contact.cshtml",
+              "ViewState": "AgIAAHkAAAAAAAAAAAAYwB8BAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T02:56:50.042Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Accommodation.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\Accommodation.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Accommodation.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\Accommodation.cshtml",
+              "RelativeToolTip": "Views\\Home\\Accommodation.cshtml",
+              "ViewState": "AgIAAFYAAAAAAAAAAAAYwH4AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T01:00:41.602Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "BookNow.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Booking\\BookNow.cshtml",
+              "RelativeDocumentMoniker": "Views\\Booking\\BookNow.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Booking\\BookNow.cshtml",
+              "RelativeToolTip": "Views\\Booking\\BookNow.cshtml",
+              "ViewState": "AgIAAKYAAAAAAAAAAAAAAKUAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T00:37:17.669Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\Register.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Register.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\Register.cshtml",
+              "RelativeToolTip": "Views\\Home\\Register.cshtml",
+              "ViewState": "AgIAAKsAAAAAAAAAAAAiwN4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T01:00:52.884Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Confirmation.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Booking\\Confirmation.cshtml",
+              "RelativeDocumentMoniker": "Views\\Booking\\Confirmation.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Booking\\Confirmation.cshtml",
+              "RelativeToolTip": "Views\\Booking\\Confirmation.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAPEAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T00:41:44.736Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Booking\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Booking\\Create.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Booking\\Create.cshtml",
+              "RelativeToolTip": "Views\\Booking\\Create.cshtml",
+              "ViewState": "AgIAACMAAAAAAAAAAAAnwB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T00:37:14.372Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Forgot.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\Forgot.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Forgot.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\Forgot.cshtml",
+              "RelativeToolTip": "Views\\Home\\Forgot.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJgAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T01:33:08.878Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "AccommodationDetails.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\AccommodationDetails.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\AccommodationDetails.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Home\\AccommodationDetails.cshtml",
+              "RelativeToolTip": "Views\\Home\\AccommodationDetails.cshtml",
+              "ViewState": "AgIAAAMBAAAAAAAAAAAAAM8BAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-27T02:29:57.392Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "MyAccount.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\MyAccount.cshtml",
+              "RelativeDocumentMoniker": "Views\\admin\\MyAccount.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\MyAccount.cshtml",
+              "RelativeToolTip": "Views\\admin\\MyAccount.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAYwHMAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T00:54:12.352Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\admin\\Create.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\Create.cshtml",
+              "RelativeToolTip": "Views\\admin\\Create.cshtml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T02:51:27.742Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "ActivityLogs.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\ActivityLogs.cshtml",
+              "RelativeDocumentMoniker": "Views\\admin\\ActivityLogs.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\ActivityLogs.cshtml",
+              "RelativeToolTip": "Views\\admin\\ActivityLogs.cshtml",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAAAF0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T00:47:29.145Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "AccommodationPricing.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\AccommodationPricing.cshtml",
+              "RelativeDocumentMoniker": "Views\\admin\\AccommodationPricing.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\AccommodationPricing.cshtml",
+              "RelativeToolTip": "Views\\admin\\AccommodationPricing.cshtml",
+              "ViewState": "AgIAAIoAAAAAAAAAAAAuwPYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-26T23:28:21.419Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Accommodation.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\Accommodation.cshtml",
+              "RelativeDocumentMoniker": "Views\\admin\\Accommodation.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\Accommodation.cshtml",
+              "RelativeToolTip": "Views\\admin\\Accommodation.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAgwEwAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T00:46:07.484Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "_BookingDetailsPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\_BookingDetailsPartial.cshtml",
+              "RelativeDocumentMoniker": "Views\\admin\\_BookingDetailsPartial.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\admin\\_BookingDetailsPartial.cshtml",
+              "RelativeToolTip": "Views\\admin\\_BookingDetailsPartial.cshtml",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T00:46:04.297Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\User.cs",
+              "RelativeDocumentMoniker": "Models\\User.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\User.cs",
+              "RelativeToolTip": "Models\\User.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAcwDwAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T01:06:56.312Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "ShipViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\ShipViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\ShipViewModel.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\ShipViewModel.cs",
+              "RelativeToolTip": "Models\\ShipViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T01:07:48.262Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Ship.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\Ship.cs",
+              "RelativeDocumentMoniker": "Models\\Ship.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\Ship.cs",
+              "RelativeToolTip": "Models\\Ship.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T01:07:59.33Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Routes.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\Routes.cs",
+              "RelativeDocumentMoniker": "Models\\Routes.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\Routes.cs",
+              "RelativeToolTip": "Models\\Routes.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T01:08:11.693Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "RegisterViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\RegisterViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\RegisterViewModel.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\RegisterViewModel.cs",
+              "RelativeToolTip": "Models\\RegisterViewModel.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAwwCkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T01:08:24.281Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "ErrorViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\ErrorViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\ErrorViewModel.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\ErrorViewModel.cs",
+              "RelativeToolTip": "Models\\ErrorViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T01:02:41.135Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "Accommodation.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\Accommodation.cs",
+              "RelativeDocumentMoniker": "Models\\Accommodation.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Models\\Accommodation.cs",
+              "RelativeToolTip": "Models\\Accommodation.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-26T23:24:57.365Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "Controllers\\UserController.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Controllers\\UserController.cs",
+              "RelativeToolTip": "Controllers\\UserController.cs",
+              "ViewState": "AgIAAFwAAAAAAAAAAAAIwLQAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T01:05:15.07Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Controllers\\HomeController.cs",
+              "ViewState": "AgIAAIwAAAAAAAAAAAAswKMAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T01:05:09.629Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "BookingController.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Controllers\\BookingController.cs",
+              "RelativeDocumentMoniker": "Controllers\\BookingController.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Controllers\\BookingController.cs",
+              "RelativeToolTip": "Controllers\\BookingController.cs",
+              "ViewState": "AgIAAIwAAAAAAAAAAADwv/kAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-27T00:09:27.89Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\Error.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "Views\\Shared\\Error.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T01:24:50.921Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T01:04:33.249Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "EditProfile.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\User\\EditProfile.cshtml",
+              "RelativeDocumentMoniker": "Views\\User\\EditProfile.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\User\\EditProfile.cshtml",
+              "RelativeToolTip": "Views\\User\\EditProfile.cshtml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAiwEcAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T01:03:53.34Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\User\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\User\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Views\\User\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\User\\Dashboard.cshtml",
+              "ViewState": "AgIAAJwBAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T01:03:45.591Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "20260327022424_UpdateDb.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Migrations\\20260327022424_UpdateDb.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260327022424_UpdateDb.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Migrations\\20260327022424_UpdateDb.cs",
+              "RelativeToolTip": "Migrations\\20260327022424_UpdateDb.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-27T02:24:24.275Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "dbo.Ports.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Ports.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Ports.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-03-26T09:54:07.78Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "SQLQuery1.sql",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\SQLQuery1.sql",
+              "RelativeDocumentMoniker": "SQLQuery1.sql",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\SQLQuery1.sql",
+              "RelativeToolTip": "SQLQuery1.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-03-26T09:52:17.465Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "dbo.Accommodations.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Accommodations.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Accommodations.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-03-26T23:30:30.407Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "SQLQuery2.sql",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\SQLQuery2.sql",
+              "RelativeDocumentMoniker": "SQLQuery2.sql",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\SQLQuery2.sql",
+              "RelativeToolTip": "SQLQuery2.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-03-26T23:29:16.126Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "DbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Data\\DbContext.cs",
+              "RelativeDocumentMoniker": "Data\\DbContext.cs",
+              "ToolTip": "C:\\Users\\Aspire\\Downloads\\Seaphaerys-main (3)\\Seaphaerys-main (1)\\Seaphaerys-main\\Niezken\\Data\\DbContext.cs",
+              "RelativeToolTip": "Data\\DbContext.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAwCsAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-26T09:13:46.176Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "dbo.ActivityLogs.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.ActivityLogs.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.ActivityLogs.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-03-26T09:05:19.381Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "dbo.Bookings.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Bookings.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Bookings.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-03-26T09:05:16.507Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "dbo.Route.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Route.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Route.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-03-26T09:05:14.148Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "dbo.PassengerDetail.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.PassengerDetail.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.PassengerDetail.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-03-26T09:05:10.101Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "dbo.Ships.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Ships.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Ships.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-03-26T09:05:03.645Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "dbo.Users.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Users.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SeaphaerysDb/True/SqlTable/dbo.Users.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-03-26T09:04:57.57Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

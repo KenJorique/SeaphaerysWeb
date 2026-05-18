@@ -1,0 +1,205 @@
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+}
+
+.text-blue {
+    color: #03396c;
+}
+
+.btn-blue {
+    background-color: #03396c;
+    color: white;
+    border: none;
+}
+
+    .btn-blue:hover {
+        background-color: white;
+        color: #03396c;
+    }
+
+.ship-card {
+    border-radius: 12px;
+    transition: all 0.25s ease;
+}
+
+    .ship-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+.ship-img {
+    height: 200px;
+    object-fit: cover;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.card-title {
+    font-size: 18px;
+}
+
+#vessel {
+    color: #03396c;
+}
+
+#view {
+    border-color: white;
+}
+
+    #view:hover {
+        background-color: #03396c;
+        color: white;
+    }
+
+#backfleet {
+    color: white;
+    background-color: #03396c;
+}
+
+    #backfleet:hover {
+        background-color: white;
+        color: #03396c;
+    }
+
+#canceledit {
+    color: white;
+    background-color: #03396c;
+    margin-bottom: 15px;
+}
+
+
+/*Home Page UI*/
+/* Hero Carousel Adjustments */
+.carousel-item {
+    height: 50vh;
+    min-height: 400px;
+    background: #03396c;
+}
+
+.carousel-caption {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+    padding: 20px;
+    bottom: 20%;
+}
+
+.carousel-item img {
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
+    opacity: 0.8;
+}
+
+/* Section Headers */
+.section-title {
+    color: #0077b6;
+    font-weight: 700;
+    margin-top: 50px;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+}
+
+    .section-title::after {
+        content: '';
+        width: 50%;
+        height: 3px;
+        background: #ffd166;
+        position: absolute;
+        bottom: -10px;
+        left: 25%;
+    }
+
+/* Accommodation Cards */
+.feature-card {
+    border: none;
+    transition: 0.3s;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+/* Reduces the space inside the columns so cards can get closer to each other */
+.tight-gutter > [class*='col-'] {
+    padding-right: 10px;
+    padding-left: 10px;
+}
+/*Home Page UI*/
+
+
+/*Accommodation Details UI*/
+.detail-img {
+    height: 400px;
+    object-fit: cover;
+}
+
+#bcolor {
+    background-color: transparent;
+    color: white;
+    padding: 10px;
+    margin-left: 120px;
+    margin-right: 120px;
+}
+/*Accommodation Details UI*/
+
+.btn-fleet-edit {
+    color: white;
+    background-color: #03396c;
+    padding: 7px;
+    width: 100%;
+}
+
+    .btn-fleet-edit:hover {
+        background-color: #022c53;
+        color: white;
+    }
+
+.btn-fleet-delete {
+    color: darkred;
+    border: 1px solid darkred;
+    width: 100%;
+}
+
+    .btn-fleet-delete:hover {
+        background-color: darkred;
+        color: white;
+    }
+
+#staff {
+    color: #034685;
+    border-color: #034685;
+}
+
+    #staff:hover {
+        background-color: #034685;
+        color: white;
+    }
+

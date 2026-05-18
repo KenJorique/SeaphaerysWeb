@@ -1,0 +1,604 @@
+﻿@* REPORTS VIEW - NIEZKEN SEA FERRY
+    This page handles data visualization and detailed reporting for ferry bookings.
+    Layout: Admin Dashboard
+*@
+
+@model IEnumerable<Niezken.Models.Booking>
+
+@{
+    ViewData["Title"] = "Reports";
+    Layout = "_AdminLayout";
+
+    // 1. DATA PREPARATION: Convert model to list for multiple LINQ passes
+    var filteredBookings = Model.ToList();
+
+    // 2. SUMMARY STATISTICS: Calculate high-level KPIs for the top cards
+    int totalBooked = filteredBookings.Count(b => b.Status == "Booked");
+    int totalCancelled = filteredBookings.Count(b => b.Status == "Cancelled");
+    int totalRescheduled = filteredBookings.Count(b => b.Status == "Rescheduled");
+    decimal totalRevenueAll = filteredBookings.Sum(b => b.Price);
+    int totalBookingsAll = filteredBookings.Count();
+
+    // Calculate percentages and averages safely (prevent division by zero)
+    double cancelRate = totalBookingsAll > 0 ? (double)totalCancelled / totalBookingsAll * 100 : 0;
+    double avgPassengers = filteredBookings.Any() ? filteredBookings.Average(b => b.PassengerCount) : 0;
+
+   
+
+    // 4. CHART LOGIC: Determine if we are showing a "Sales Bar Chart" (if filtered by date)
+    // or a "Status Pie Chart" (default view)
+    bool showSalesChart = !string.IsNullOrEmpty(Context.Request.Query["startDate"])
+                          || !string.IsNullOrEmpty(Context.Request.Query["endDate"]);
+
+    string[] salesLabels = showSalesChart
+        ? filteredBookings.Select(b => b.TravelDate.ToString("MMM dd")).Distinct().ToArray()
+        : new string[] { "Booked", "Cancelled", "Rescheduled" };
+
+    decimal[] salesData = showSalesChart
+        ? salesLabels.Select(d => filteredBookings
+            .Where(b => b.TravelDate.ToString("MMM dd") == d)
+            .Sum(b => b.Price)).ToArray()
+        : new decimal[] { totalBooked, totalCancelled, totalRescheduled };
+
+    // Dynamic coloring based on chart mode
+    string[] bgColors = showSalesChart
+        ? Enumerable.Repeat("#0077b6", salesLabels.Length).ToArray()
+        : new string[] { "#198754", "#6c757d", "#0077b6" };
+
+    string chartType = showSalesChart ? "bar" : "pie";
+}
+<style>
+    /* ============================================================
+                   REPORTS PAGE STYLES
+                   Follows the same color palette as the rest of the admin UI:
+                     Primary dark:  #03396c
+                     Primary blue:  #0077b6
+                     Light bg:      #f5fbff
+                     Card bg:       white
+                     Badge success: green badges from Bootstrap
+                ============================================================ */
+
+    /* Page title — matches admin panel headings */
+    .reports-title {
+        color: #03396c;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    /* ---- Summary stat strip ---- */
+    /* Sits above (or below) the table as a quick at-a-glance row */
+    .summary-strip {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+    }
+
+    .summary-chip {
+        background: white;
+        border-radius: 30px;
+        padding: 6px 16px;
+        font-size: 0.83rem;
+        font-weight: 600;
+        color: #03396c;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+    /* Dot indicator before each chip label */
+    .chip-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+        flex-shrink: 0;
+    }
+
+    .dot-booked {
+        background: #198754;
+    }
+
+    .dot-cancelled {
+        background: #6c757d;
+    }
+
+    .dot-rescheduled {
+        background: #0077b6;
+    }
+
+    .dot-total {
+        background: #03396c;
+    }
+
+    /* ---- Table card ---- */
+    .report-card {
+        background: white;
+        border-radius: 15px;
+        padding: 24px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        margin-bottom: 28px;
+    }
+
+        .report-card h5 {
+            color: #03396c;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+    /* Dark header — matches the screenshot exactly */
+    .report-table thead {
+        background-color: #212529;
+        color: white;
+    }
+
+        .report-table thead th {
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 12px 14px;
+            border: none;
+        }
+
+    /* All table rows — base style */
+    .report-table tbody tr {
+        font-size: 0.9rem;
+        color: #03396c;
+        vertical-align: middle;
+        transition: background 0.15s;
+    }
+
+        /* Clickable rows (Booking Report only) — hand cursor + hover highlight */
+        .report-table tbody tr.report-row {
+            cursor: pointer;
+        }
+
+            .report-table tbody tr.report-row:hover {
+                background: #f0f8ff;
+            }
+
+    /* ---- Status badges ---- */
+    .badge-booked {
+        background: #198754;
+        color: white;
+        border-radius: 20px;
+        padding: 3px 12px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .badge-cancelled {
+        background: #6c757d;
+        color: white;
+        border-radius: 20px;
+        padding: 3px 12px;
+        font-size: 0.78rem;
+        font-weight: 600;
+    }
+
+    .badge-rescheduled {
+        background: #0077b6;
+        color: white;
+        border-radius: 20px;
+        padding: 3px 12px;
+        font-size: 0.78rem;
+        font-weight: 600;
+    }
+
+    /* Click hint text below table */
+    .click-hint {
+        color: #aaa;
+        font-size: 0.8rem;
+        text-align: center;
+        margin-top: 8px;
+        margin-bottom: 0;
+    }
+
+    /* ---- Details modal ---- */
+    .modal-content {
+        border-radius: 15px;
+        border: none;
+    }
+
+    .modal-header {
+        border-bottom: 2px solid #e3f2fd;
+        padding: 18px 24px;
+    }
+
+    .modal-title {
+        color: #03396c;
+        font-weight: 700;
+    }
+
+    .modal-body {
+        padding: 20px 24px;
+    }
+
+    .modal-footer {
+        border-top: 2px solid #e3f2fd;
+        padding: 14px 24px;
+    }
+
+    /* Section blocks inside the modal */
+    .modal-section {
+        background: #f8fbff;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
+    }
+
+    .modal-section-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #0077b6;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+    }
+
+    /* Individual detail key-value rows */
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 7px 0;
+        border-bottom: 1px solid #f0f8ff;
+        font-size: 0.9rem;
+    }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-row .d-label {
+            color: #888;
+            font-weight: 500;
+        }
+
+        .detail-row .d-value {
+            font-weight: 600;
+            color: #03396c;
+            text-align: right;
+        }
+
+    /* Passenger list items inside modal */
+    .pax-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 0;
+        border-bottom: 1px solid #eef5fb;
+        font-size: 0.88rem;
+    }
+
+        .pax-item:last-child {
+            border-bottom: none;
+        }
+
+    .pax-num {
+        background: #03396c;
+        color: white;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    /* Close button in modal footer */
+    .btn-modal-close {
+        background: #03396c;
+        color: white;
+        border: 1.5px solid #03396c;
+        border-radius: 8px;
+        padding: 8px 20px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        transition: 0.2s;
+        cursor: pointer;
+    }
+
+        .btn-modal-close:hover {
+            background: white;
+            color: #03396c;
+        }
+
+    /* Nav tabs — match the existing site tab style */
+    .nav-tabs .nav-link {
+        color: #03396c !important;
+        font-weight: 600;
+    }
+
+        .nav-tabs .nav-link.active {
+            color: #0077b6 !important;
+            border-bottom: 3px solid #0077b6;
+        }
+</style>
+
+
+<div class="container mt-4">
+
+
+    <h2 class="reports-title mb-4">Reports</h2>
+
+    @* --- KPI CARDS: Total Revenue, Bookings, and Cancellation Rate --- *@
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="report-card text-center shadow-sm p-4" style="border: none; border-radius: 15px;">
+                <small class="text-muted d-block mb-2">Total Revenue</small>
+                <h4 class="fw-bold text-success m-0">₱@totalRevenueAll.ToString("N0")</h4>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="report-card text-center shadow-sm p-4">
+                <small class="text-muted d-block mb-2">Total Bookings</small>
+                @*  *@
+                <h4 class="fw-bold text-primary m-0">
+                    @Model.Count(b => b.Status != "Cancelled")
+                </h4>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="report-card text-center shadow-sm p-4" style="border: none; border-radius: 15px;">
+                <small class="text-muted d-block mb-2">Cancellation Rate</small>
+                <h4 class="fw-bold text-danger m-0">@cancelRate.ToString("0.0")%</h4>
+            </div>
+        </div>
+    </div>  
+    @* --- FILTER SECTION: Allows admins to generate reports between specific dates --- *@
+    <form method="get" asp-action="Reports" class="row g-3 align-items-end mb-4">
+        <div class="col-md-3">
+            <label class="form-label fw-bold text-primary" style="font-size: 0.85rem;">Start Date</label>
+            <input type="date" name="startDate" class="form-control" value="@Context.Request.Query["startDate"]" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label fw-bold text-primary" style="font-size: 0.85rem;">End Date</label>
+            <input type="date" name="endDate" class="form-control" value="@Context.Request.Query["endDate"]" />
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary w-100 fw-bold py-2" style="border-radius: 8px;">
+                Generate Report
+            </button>
+        </div>
+        <div class="col-md-3">
+            <a asp-action="Reports" class="btn btn-outline-secondary w-100 fw-bold py-2">
+                Show Distribution
+            </a>
+        </div>
+    </form>
+    @* --- DATA VISUALIZATION: Chart.js Canvas --- *@
+    <div class="report-card p-4 shadow-sm mb-4" style="border-radius: 15px;">
+        <h5 class="fw-bold text-dark">@(showSalesChart ? "Sales Report" : "Booking Status Distribution")</h5>
+        <div style="max-width: 500px; margin: auto;">
+            <canvas id="salesChart" height="150"></canvas>
+        </div>
+    </div>
+
+    @* --- DATA TABLE: Detailed list of all bookings --- *@
+    <div class="report-card p-4 shadow-sm" style="border-radius: 15px;">
+        <h5 class="fw-bold text-dark">Booking Report</h5>
+        <div class="table-responsive">
+            <table class="table report-table mb-0">
+                <thead>
+                    <tr>
+                        <th>Passenger</th>
+                        <th>Ship</th>
+                        <th>Route</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in filteredBookings)
+                    {
+                        @* Row attributes (data-*) are used to pass data to the JavaScript 
+                           modal without making extra server requests.
+                        *@
+                        <tr class="report-row"
+                            data-ship="@item.ShipName"
+                            data-email="@item.User?.Email"
+                            data-contact="@item.ContactNumber"
+                            data-route="@item.Route"
+                            data-date="@item.TravelDate.ToString("MMM dd yyyy")"
+                            data-departure="@item.DepartureTime"
+                            data-accommodation="@item.AccommodationType"
+                            data-status="@item.Status"
+                            data-paxcount="@item.PassengerCount"
+                            data-payment="@item.PaymentMethod"
+                            data-price="₱@item.Price.ToString("N0")"
+                            data-passengers='@Html.Raw(System.Text.Json.JsonSerializer.Serialize(item.Passengers))'>
+
+                            <td>@item.User?.Email</td>
+                            <td>@item.ShipName</td>
+                            <td>@item.Route</td>
+                            <td>@item.TravelDate.ToString("MMM dd yyyy")</td>
+                            <td>
+                                @* Dynamic Badge Classes based on Status *@
+                                @if (item.Status == "Cancelled")
+                                {
+                                    <span class="badge-cancelled">Cancelled</span>
+                                }
+                                else if (item.Status == "Rescheduled")
+                                {
+
+                                    <span class="badge-rescheduled">Rescheduled</span>
+                                }
+                                else
+                                {
+
+                                    <span class="badge-booked">Booked</span>
+                                }
+                            </td>
+                            <td>₱@item.Price.ToString("N0")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="click-hint mt-3"><i class="bi bi-info-circle"></i> Click any row to view full passenger and trip details.</p>
+    </div>
+    <!-- ============================================================
+         BOOKING DETAILS MODAL
+         Only used by the Booking Report tab.
+         Populated by JS when a booking row is clicked.
+         Read-only — no cancel / reschedule actions here (admin view).
+    ============================================================ -->
+    <div class="modal fade" id="reportModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalShipName">Booking Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    @* Passenger / booking identity *@
+                    <div class="modal-section">
+                        <div class="modal-section-title">Passenger</div>
+                        <div class="detail-row">
+                            <span class="d-label">Email</span>
+                            <span class="d-value" id="modalEmail">—</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="d-label">Contact Number</span>
+                            <span class="d-value" id="modalContact">—</span>
+                        </div>
+                    </div>
+
+                    @* Trip info *@
+                    <div class="modal-section">
+                        <div class="modal-section-title">Trip Details</div>
+                        <div class="detail-row">
+                            <span class="d-label">Route</span>
+                            <span class="d-value" id="modalRoute">—</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="d-label">Travel Date</span>
+                            <span class="d-value" id="modalDate">—</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="d-label">Departure Time</span>
+                            <span class="d-value" id="modalDeparture">—</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="d-label">Accommodation</span>
+                            <span class="d-value" id="modalAccommodation">—</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="d-label">Status</span>
+                            <span class="d-value" id="modalStatus">—</span>
+                        </div>
+                    </div>
+
+                    @* Payment & pricing *@
+                    <div class="modal-section">
+                        <div class="modal-section-title">Payment</div>
+                        <div class="detail-row">
+                            <span class="d-label">Passengers</span>
+                            <span class="d-value" id="modalPaxCount">—</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="d-label">Payment Method</span>
+                            <span class="d-value" id="modalPayment">—</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="d-label">Price</span>
+                            <span class="d-value" id="modalPrice">—</span>
+                        </div>
+                    </div>
+
+                    @* Passenger list — shown only when JSON is present *@
+                    <div class="modal-section" id="modalPaxSection" style="display:none;">
+                        <div class="modal-section-title">Passengers</div>
+                        <div id="modalPaxList"></div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-modal-close" data-bs-dismiss="modal">Close</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 1. INITIALIZE CHART
+            const labels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(salesLabels));
+            const data = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(salesData));
+            const colors = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(bgColors));
+            const type = '@chartType';
+
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            new Chart(ctx, {
+                type: type,
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: type === "bar" ? "Sales ₱" : "",
+                        data: data,
+                        backgroundColor: colors,
+                        borderRadius: type === "bar" ? 6 : 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: type === "pie" } },
+                    scales: type === "bar" ? {
+                        y: { beginAtZero: true, ticks: { callback: v => '₱' + v.toLocaleString() } }
+                    } : {}
+                }
+            });
+
+            // 2. MODAL POPULATION: Listens for clicks on table rows
+            document.querySelectorAll('.report-row').forEach(row => {
+                row.addEventListener('click', () => {
+                    // Mapping data attributes to modal elements
+                    document.getElementById('modalShipName').textContent = row.dataset.ship;
+                    document.getElementById('modalEmail').textContent = row.dataset.email || '—';
+                    document.getElementById('modalContact').textContent = row.dataset.contact || '—';
+                    document.getElementById('modalRoute').textContent = row.dataset.route || '—';
+                    document.getElementById('modalDate').textContent = row.dataset.date || '—';
+                    document.getElementById('modalDeparture').textContent = row.dataset.departure || '—';
+                    document.getElementById('modalAccommodation').textContent = row.dataset.accommodation || '—';
+                    document.getElementById('modalStatus').textContent = row.dataset.status || '—';
+                    document.getElementById('modalPaxCount').textContent = row.dataset.paxcount || '—';
+                    document.getElementById('modalPayment').textContent = row.dataset.payment || '—';
+                    document.getElementById('modalPrice').textContent = row.dataset.price || '—';
+
+                    // Parsing Passenger JSON and building the list
+                    const paxArray = JSON.parse(row.dataset.passengers || '[]');
+                    const paxSection = document.getElementById('modalPaxSection');
+                    const paxListEl = document.getElementById('modalPaxList');
+
+                    if (paxArray.length > 0) {
+                        paxSection.style.display = 'block';
+                        paxListEl.innerHTML = paxArray.map((p, i) => `
+                            <div class="pax-item">
+                                <div class="pax-num">${i + 1}</div> ${p.Name} (${p.Age} yrs)
+                            </div>
+                        `).join('');
+                    } else {
+                        paxSection.style.display = 'none';
+                    }
+
+                    // Open Bootstrap Modal
+                    new bootstrap.Modal(document.getElementById('reportModal')).show();
+                });
+            });
+        });
+    </script>
+}

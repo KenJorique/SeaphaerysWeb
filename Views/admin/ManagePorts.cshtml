@@ -1,0 +1,510 @@
+﻿@model IEnumerable<Niezken.Models.Port>
+
+@*
+    ============================================================
+    ManagePorts.cshtml — Manage Ports page (Admin)
+
+    HOW IT WORKS:
+    - Shows all ports in a clickable table.
+    - Clicking a row opens Modal 1 (Port Details):
+        * Lists ships using that port with booking counts
+        * Has a "Delete Port" button at the bottom
+    - Clicking "Delete Port" in Modal 1:
+        * If ships have bookings → shows the warning section
+          inside the same modal (no page reload, no second modal)
+        * If no bookings → submits immediately and deletes
+
+    CONTROLLER ACTIONS:
+    - DeletePort      → Step 1: checks bookings, deletes if safe,
+                        or redirects back with TempData warning
+    - ForceDeletePort → Step 2: admin confirmed, deletes anyway,
+                        booking records kept as historical data
+    ============================================================
+*@
+
+@{
+    ViewData["Title"] = "Manage Ports";
+    Layout = "_AdminLayout";
+
+    @* All ships passed from the controller.
+       Used to find which ships use each port in the modal. *@
+    var allShips = ViewBag.AllShips as List<Niezken.Models.Ship>
+                   ?? new List<Niezken.Models.Ship>();
+
+    @* Booking counts per ship name: { "MV St. Nicholas" → 7 }
+       Passed from the controller so the modal can show them. *@
+    var bookingCounts = ViewBag.BookingCounts as Dictionary<string, int>
+                        ?? new Dictionary<string, int>();
+
+    @* Warning data — set by the controller in TempData when
+       DeletePort finds that affected ships have bookings.
+       If this exists, the warning modal auto-opens on page load. *@
+    var warnPortId = TempData["WarnPortId"];
+    var warnPortName = TempData["WarnPortName"] as string;
+    var warnBookings = TempData["WarnBookings"];
+    var warnShips = TempData["WarnShips"] as string;
+    bool showWarning = warnPortId != null;
+}
+
+<div class="container mt-4">
+
+    <!-- ===================== PAGE TITLE ===================== -->
+    <h2 class="text-primary fw-bold mb-4">Manage Ports</h2>
+
+    <!-- ===================== ALERT MESSAGES ===================== -->
+    <!-- Success message (currently commented out) -->
+    @if (TempData["Success"] != null)
+    {
+        @* Success alert can be enabled if needed *@
+        @* <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div> *@
+    }
+
+    <!-- Error message -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- ===================== ADD PORT FORM ===================== -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <!-- Section title -->
+            <h5 class="fw-bold text-primary mb-3">
+                <i class="fas fa-plus-circle me-2"></i>Add New Port
+            </h5>
+
+            <!-- Form to add a new port -->
+            <form asp-controller="Admin"
+                  asp-action="AddPort"
+                  method="post"
+                  id="addPortForm">
+
+                <!-- CSRF protection -->
+                @Html.AntiForgeryToken()
+
+                <div class="row align-items-start g-3">
+
+                    <!-- PORT NAME INPUT -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">
+                            Port / Place Name <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="text"
+                               name="portName"
+                               id="portNameInput"
+                               class="form-control"
+                               placeholder="e.g. Cagayan de Oro, Zamboanga, Ormoc"
+                               autocomplete="off" />
+
+                        <!-- Client-side validation messages -->
+                        <div id="err-empty" class="text-danger small mt-1" style="display:none;">
+                            Please enter a port name.
+                        </div>
+
+                        <div id="err-duplicate" class="text-danger small mt-1" style="display:none;">
+                            This port already exists.
+                        </div>
+                    </div>
+
+                    <!-- SUBMIT BUTTON -->
+                    <div class="col-md-3 d-flex flex-column">
+
+                        <!-- Invisible label keeps alignment with input -->
+                        <label class="form-label fw-semibold invisible" aria-hidden="true">&nbsp;</label>
+
+                        <button type="submit" class="btn btn-success px-4 w-100" onsubmit="return confirmAddPort">
+                            <i class="fas fa-plus me-1"></i> Add Port
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- ===================== PORTS TABLE ===================== -->
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+
+            <!-- Header with total count -->
+            <div class="d-flex justify-content-between align-items-center px-4 py-3 border-bottom">
+                <h5 class="fw-bold text-primary mb-0">Current Ports</h5>
+                <span class="badge bg-primary rounded-pill px-3">
+                    @Model.Count() ports
+                </span>
+            </div>
+
+            <!-- EMPTY STATE -->
+            @if (!Model.Any())
+            {
+                <div class="text-center text-muted py-5">
+                    <i class="fas fa-anchor fa-2x mb-3 d-block opacity-50"></i>
+                    <p class="mb-0">
+                        No ports added yet. Use the form above to add your first port.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <!-- PORT TABLE -->
+                <table class="table table-hover align-middle mb-0">
+
+                    <!-- TABLE HEADER -->
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="ps-4">#</th>
+                            <th>Port Name</th>
+                            <th>Date Added</th>
+                            <th>Ships Using This Port</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @{
+                            int counter = 1; // Row counter
+                        }
+
+                        <!-- LOOP THROUGH PORTS -->
+                        @foreach (var port in Model.OrderBy(p => p.Name))
+                        {
+                            @* Find ships using this port based on Route string *@
+                            var shipsUsingPort = allShips
+                            .Where(s => (s.Route ?? "").Contains(port.Name))
+                            .Select(s => new { s.Name, s.Route })
+                            .DistinctBy(s => s.Name + s.Route)
+                            .ToList();
+
+                            @* Calculate total bookings for those ships *@
+                            int totalBookings = shipsUsingPort
+                            .Sum(s => bookingCounts.ContainsKey(s.Name ?? "")
+                            ? bookingCounts[s.Name] : 0);
+
+                            @* Prepare JSON data for modal *@
+                            var shipsJson = System.Text.Json.JsonSerializer.Serialize(
+                            shipsUsingPort.Select(s => new
+                            {
+                                label = s.Name + " — " + s.Route,
+                                bookings = bookingCounts.ContainsKey(s.Name ?? "")
+                            ? bookingCounts[s.Name] : 0
+                            }).ToList()
+                            );
+
+                            <!-- CLICKABLE ROW -->
+                            <tr style="cursor:pointer;"
+                                data-port-id="@port.Id"
+                                data-port-name="@port.Name"
+                                data-ships="@shipsJson"
+                                data-total-bookings="@totalBookings"
+                                onclick="openPortModal(this)">
+
+                                <!-- Row number -->
+                                <td class="ps-4 text-muted">@counter</td>
+
+                                <!-- Port name -->
+                                <td class="fw-semibold">@port.Name</td>
+
+                                <!-- Date added -->
+                                <td class="text-muted small">
+                                    @port.DateAdded.ToString("MMM dd, yyyy")
+                                </td>
+
+                                <!-- Ships + booking badges -->
+                                <td>
+                                    @if (shipsUsingPort.Count > 0)
+                                    {
+                                        <!-- Number of ships -->
+                                        <span class="badge bg-warning text-dark rounded-pill">
+                                            @shipsUsingPort.Count ship(s)
+                                        </span>
+
+                                        <!-- Booking count -->
+                                        @if (totalBookings > 0)
+                                        {
+                                            <span class="badge bg-danger rounded-pill ms-1">
+                                                @totalBookings booking(s)
+                                            </span>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">No ships</span>
+                                    }
+                                </td>
+
+                            </tr>
+
+                            counter++;
+                        }
+                    </tbody>
+                </table>
+
+                <!-- Table hint -->
+                <div class="text-muted small px-4 py-2 border-top">
+                    <i class="fas fa-hand-pointer me-1"></i>
+                    Click any row to view details or delete a port.
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>
+
+<!-- ===================== PORT MODAL ===================== -->
+<!-- Dynamic modal with 3 views:
+     A = Ships list
+     C = Confirm delete
+     B = Warning (bookings exist) -->
+<div class="modal fade" id="portModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+
+            <!-- Modal header -->
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-primary" id="modalPortName"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Modal body (dynamic content) -->
+            <div class="modal-body">
+
+                <!-- VIEW A: Ships list -->
+                <div id="viewShips">
+                    <p class="fw-semibold mb-2">Ships using this port:</p>
+                    <div id="modalShipsList"></div>
+                </div>
+
+                <!-- VIEW C: Delete confirmation -->
+                <div id="viewConfirm" style="display:none;">
+                    <p class="mb-0" id="confirmMessage"></p>
+                </div>
+
+                <!-- VIEW B: Booking warning -->
+                <div id="viewWarning" style="display:none;">
+                    <div class="alert alert-warning mb-3">
+                        <strong>Warning:</strong> Deleting this port will also delete ships.
+                        Booking records will be kept as history.
+                    </div>
+                    <div id="warningShipsList"></div>
+                </div>
+
+            </div>
+
+            <!-- Modal footer buttons -->
+            <div class="modal-footer border-0 pt-0">
+
+                <!-- Cancel button -->
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        onclick="resetModal()">
+                    Cancel
+                </button>
+
+                <!-- Delete button (View A) -->
+                <button type="button"
+                        class="btn btn-danger"
+                        id="btnDeletePort"
+                        onclick="showViewC()">
+                    Delete Port
+                </button>
+
+                <!-- Confirm delete (View C) -->
+                <button type="button"
+                        class="btn btn-danger"
+                        id="btnConfirmDelete"
+                        style="display:none;"
+                        onclick="handleDeleteClick()">
+                    Yes, Delete
+                </button>
+
+                <!-- Force delete (View B) -->
+                <button type="button"
+                        class="btn btn-danger"
+                        id="btnForceDelete"
+                        style="display:none;"
+                        onclick="document.getElementById('forceDeletePortForm').submit()">
+                    Delete Anyway
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ===================== HIDDEN FORMS ===================== -->
+<!-- Normal delete -->
+<form asp-controller="Admin" asp-action="DeletePort"
+      method="post" id="deletePortForm" style="display:none;">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" id="deletePortId" />
+</form>
+
+<!-- Force delete -->
+<form asp-controller="Admin" asp-action="ForceDeletePort"
+      method="post" id="forceDeletePortForm" style="display:none;">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" id="forceDeletePortId" />
+</form>
+
+@section Scripts {
+    <script>
+
+        // ===================== GLOBAL STATE =====================
+        // Stores currently selected port data when a row is clicked
+        var currentPortId = null;
+        var currentPortName = '';
+        var currentTotalBookings = 0;
+        var currentShips = [];
+
+        // ===================== OPEN MODAL =====================
+        function openPortModal(row) {
+
+            // Get values from clicked table row (data attributes)
+            currentPortId = row.getAttribute('data-port-id');
+            currentPortName = row.getAttribute('data-port-name');
+            currentTotalBookings = parseInt(row.getAttribute('data-total-bookings'));
+            currentShips = JSON.parse(row.getAttribute('data-ships'));
+
+            // Set modal title
+            document.getElementById('modalPortName').textContent = currentPortName;
+
+            // Set hidden input values for forms
+            document.getElementById('deletePortId').value = currentPortId;
+            document.getElementById('forceDeletePortId').value = currentPortId;
+
+            // Build ship list dynamically
+            var html = '';
+            if (currentShips.length === 0) {
+                html = '<p class="text-muted small">No ships using this port.</p>';
+            } else {
+                html = '<ul class="list-unstyled">';
+                currentShips.forEach(function (ship) {
+                    html += '<li>' + ship.label + '</li>';
+                });
+                html += '</ul>';
+            }
+
+            document.getElementById('modalShipsList').innerHTML = html;
+
+            // Reset modal to default view (Ships list)
+            showViewA();
+
+            // Open modal
+            new bootstrap.Modal(document.getElementById('portModal')).show();
+        }
+
+        // ===================== VIEW SWITCHING =====================
+
+        // VIEW A → Default (Ships list)
+        function showViewA() {
+
+            document.getElementById('viewShips').style.display = 'block';
+            document.getElementById('viewConfirm').style.display = 'none';
+            document.getElementById('viewWarning').style.display = 'none';
+
+            // Buttons
+            document.getElementById('btnDeletePort').style.display = 'inline-block';
+            document.getElementById('btnConfirmDelete').style.display = 'none';
+            document.getElementById('btnForceDelete').style.display = 'none';
+        }
+
+        // VIEW C → Confirm delete
+        function showViewC() {
+
+            document.getElementById('viewShips').style.display = 'none';
+            document.getElementById('viewConfirm').style.display = 'block';
+            document.getElementById('viewWarning').style.display = 'none';
+
+            // Confirmation message
+            document.getElementById('confirmMessage').textContent =
+                "Are you sure you want to delete '" + currentPortName + "'?";
+
+            // Buttons
+            document.getElementById('btnDeletePort').style.display = 'none';
+            document.getElementById('btnConfirmDelete').style.display = 'inline-block';
+            document.getElementById('btnForceDelete').style.display = 'none';
+        }
+
+        // VIEW B → Warning (has bookings)
+        function showViewB() {
+
+            document.getElementById('viewShips').style.display = 'none';
+            document.getElementById('viewConfirm').style.display = 'none';
+            document.getElementById('viewWarning').style.display = 'block';
+
+            // Show affected ships + booking counts
+            var html = '<ul class="list-unstyled">';
+            currentShips.forEach(function (ship) {
+                html += '<li>' + ship.label + ' (' + ship.bookings + ' bookings)</li>';
+            });
+            html += '</ul>';
+
+            document.getElementById('warningShipsList').innerHTML = html;
+
+            // Buttons
+            document.getElementById('btnDeletePort').style.display = 'none';
+            document.getElementById('btnConfirmDelete').style.display = 'none';
+            document.getElementById('btnForceDelete').style.display = 'inline-block';
+        }
+
+        // ===================== RESET MODAL =====================
+        function resetModal() {
+            showViewA(); // always go back to default
+        }
+
+        // ===================== DELETE LOGIC =====================
+        function handleDeleteClick() {
+
+            // If there are bookings → show warning view
+            if (currentTotalBookings > 0) {
+                showViewB();
+            }
+            // If no bookings → delete immediately
+            else {
+                document.getElementById('deletePortForm').submit();
+            }
+        }
+
+        // ===================== FORM VALIDATION =====================
+        document.getElementById('addPortForm').addEventListener('submit', function (e) {
+
+            var input = document.getElementById('portNameInput').value.trim();
+
+            // Empty validation
+            if (!input) {
+                e.preventDefault();
+                document.getElementById('err-empty').style.display = 'block';
+                return;
+            }
+
+            // Existing ports (case-insensitive)
+            var existingPorts = @Html.Raw(
+                            System.Text.Json.JsonSerializer.Serialize(
+                                    Model.Select(p => p.Name.ToLower()).ToList()
+                            )
+                    );
+
+        // Duplicate check
+        if (existingPorts.includes(input.toLowerCase())) {
+            e.preventDefault();
+            document.getElementById('err-duplicate').style.display = 'block';
+        }
+    });
+
+        // ===================== CONFIRM ADD =====================
+        function confirmAddPort() {
+            return confirm("Are you sure you want to add this port?");
+        }
+
+    </script>
+}

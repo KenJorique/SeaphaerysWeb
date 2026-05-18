@@ -1,0 +1,72 @@
+﻿@model Niezken.Models.User
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+<h2>Edit Profile</h2>
+
+<!-- =========================
+     EDIT PROFILE FORM
+     Allows user to update basic account info
+========================= -->
+<form asp-action="EditProfile" method="post">
+
+    <!-- Hidden field to keep track of user ID -->
+    <input type="hidden" asp-for="Id" />
+
+    <!-- FIRST NAME -->
+    <div class="mb-3">
+        <label>First Name</label>
+        <input asp-for="FirstName" class="form-control" />
+    </div>
+
+    <!-- LAST NAME -->
+    <div class="mb-3">
+        <label>Last Name</label>
+        <input asp-for="LastName" class="form-control" />
+    </div>
+
+    <!-- EMAIL -->
+    <div class="mb-3">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <!-- SUBMIT BUTTON -->
+    <button class="btn btn-success">
+        Save Changes
+    </button>
+
+</form>
+
+<!-- =========================
+     CHANGE PASSWORD FORM
+     Allows user to set a new password
+========================= -->
+<form asp-action="ChangePassword" method="post">
+
+    <!-- Hidden field to pass user ID -->
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <!-- NEW PASSWORD -->
+    <div class="mb-3">
+        <label>New Password</label>
+        <input type="password"
+               name="newPassword"
+               class="form-control"
+               required />
+    </div>
+
+    <!-- SUBMIT BUTTON -->
+    <button class="btn btn-danger">
+        Update Password
+    </button>
+
+    <!-- CANCEL BUTTON
+         Returns user to dashboard without making changes
+    -->
+    <a asp-controller="User"
+       asp-action="Dashboard"
+       class="btn btn-secondary mt-3" id="canceledit">
+        Cancel
+    </a>
+</form>

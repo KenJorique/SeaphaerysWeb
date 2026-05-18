@@ -1,0 +1,246 @@
+﻿@model List<Niezken.Models.Accommodation>
+
+@*
+    ============================================================
+    AccommodationPricing.cshtml — Accommodation Pricing (Admin)
+
+    Shows all ships grouped, each with 3 accommodation rows:
+    Cabin, Sea View, Suite.
+
+    Admin can edit the Price for each type.
+    ShipName and Type are read-only — they never change.
+
+    HOW THE FORM WORKS:
+    - All rows are inside one <form>
+    - Hidden inputs pass Id, ShipName, and Type back to controller
+    - Price uses a plain text input (easier to type amounts freely)
+    - Clicking "Save All Changes" opens a confirmation modal first
+    - Admin confirms → form submits → controller updates all rows
+
+    HOW INPUT INDEXING WORKS:
+    ASP.NET model binding needs inputs named like:
+      accommodations[0].Id, accommodations[0].Price, etc.
+    The @globalIndex counter handles this across all ship groups.
+    ============================================================
+*@
+
+@{
+    ViewData["Title"] = "Accommodation Pricing";
+    Layout = "_AdminLayout";
+
+    @* Group accommodation rows by ship name so each vessel
+       appears as one card with its 3 type rows underneath *@
+    var grouped = Model.GroupBy(a => a.ShipName).ToList();
+}
+
+<div class="container mt-4">
+
+    <h2 class="text-primary fw-bold mb-4">Accommodation Pricing</h2>
+
+    @* SUCCESS / ERROR ALERTS *@
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        @* Empty state — no ships exist yet *@
+        <div class="card shadow-sm">
+            <div class="card-body text-center text-muted py-5">
+                <p class="mb-0">No ships found. Add a ship in Manage Fleet first.</p>
+                <a asp-action="Accommodation" class="btn btn-primary mt-3">Go to Manage Fleet</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        @* One big form — all ship rows submitted together *@
+        <form asp-controller="Admin" asp-action="AccommodationPricing"
+              method="post" id="pricingForm">
+            @Html.AntiForgeryToken()
+
+            @* globalIndex tracks the position of each row across all ship groups.
+               ASP.NET needs: accommodations[0].Id, accommodations[1].Id, etc. *@
+            @{
+                int globalIndex = 0;
+            }
+
+            @foreach (var shipGroup in grouped)
+            {
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body p-0">
+
+                        @* Ship name header *@
+                        <div class="px-4 py-3 border-bottom">
+                            <h5 class="fw-bold text-primary mb-0">@shipGroup.Key</h5>
+                        </div>
+
+                        <table class="table align-middle mb-0">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th class="ps-4">Accommodation Type</th>
+                                    <th>Price per Person</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var acc in shipGroup.OrderBy(a => a.Type))
+                                {
+                                    @* Hidden inputs — pass Id, ShipName, Type back
+                                       to the controller so it knows which DB row to update *@
+                                    <input type="hidden"
+                                           name="accommodations[@globalIndex].Id"
+                                           value="@acc.Id" />
+                                    <input type="hidden"
+                                           name="accommodations[@globalIndex].ShipName"
+                                           value="@acc.ShipName" />
+                                    <input type="hidden"
+                                           name="accommodations[@globalIndex].Type"
+                                           value="@acc.Type" />
+
+                                    <tr>
+                                        @* Accommodation type — plain text, no badge/color *@
+                                        <td class="ps-4 fw-semibold">@acc.Type</td>
+
+                                        @* Price — plain text input so admin can type
+                                           any amount freely (e.g. "1500", "2750.50")
+                                           without arrow buttons. Pattern validates numbers only. *@
+                                        <td>
+                                            <div class="input-group" style="max-width:180px;">
+                                                <span class="input-group-text">₱</span>
+                                                <input type="text"
+                                                       name="accommodations[@globalIndex].Price"
+                                                       class="form-control price-input"
+                                                       value="@acc.Price"
+                                                       placeholder="0.00"
+                                                       autocomplete="off" />
+                                            </div>
+                                            @* Validation error shown by JS if non-numeric *@
+                                            <div class="text-danger small mt-1 price-error" style="display:none;">
+                                                Please enter a valid amount (numbers only).
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    globalIndex++;
+                                }
+                            </tbody>
+                        </table>
+
+                    </div>
+                </div>
+            }
+
+            @* Save button — opens confirmation modal instead of submitting directly *@
+            <div class="d-flex justify-content-end mb-4">
+                <button type="button"
+                        class="btn btn-primary px-5"
+                        onclick="openSaveConfirm()">
+                    <i class="fas fa-save me-2"></i> Save All Changes
+                </button>
+            </div>
+
+        </form>
+    }
+
+</div>
+
+
+@*
+    SAVE CONFIRMATION MODAL
+    Shown when admin clicks "Save All Changes".
+    Only submits the form if admin clicks "Yes, Save".
+    Prevents accidental saves.
+*@
+<div class="modal fade" id="saveConfirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-primary">Save Changes</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <p class="mb-0">
+                    Are you sure you want to save all accommodation pricing changes?
+                </p>
+            </div>
+
+            <div class="modal-footer border-0 pt-0">
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button>
+                <button type="button"
+                        class="btn btn-primary"
+                        onclick="document.getElementById('pricingForm').submit()">
+                    Yes, Save
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+
+        // ── OPEN SAVE CONFIRMATION MODAL ─────────────────────────────
+        // Called when admin clicks "Save All Changes".
+        // Validates all price inputs first — if any are invalid,
+        // shows the error and does NOT open the modal.
+
+        function openSaveConfirm() {
+
+            var inputs = document.querySelectorAll('.price-input');
+            var errors = document.querySelectorAll('.price-error');
+            var hasError = false;
+
+            // Check each price input — must be a valid positive number
+            inputs.forEach(function (input, i) {
+                var val = input.value.trim();
+                // Allow digits, optional single dot, optional decimals
+                var isValid = /^\d+(\.\d{1,2})?$/.test(val) && parseFloat(val) >= 0;
+
+                if (!isValid) {
+                    errors[i].style.display = 'block';
+                    hasError = true;
+                } else {
+                    errors[i].style.display = 'none';
+                }
+            });
+
+            // If any field is invalid, stop here and don't open the modal
+            if (hasError) return;
+
+            // All valid — open the confirmation modal
+            new bootstrap.Modal(document.getElementById('saveConfirmModal')).show();
+        }
+
+
+        // ── HIDE PRICE ERROR ON INPUT ────────────────────────────────
+        // Clears the validation error as soon as admin starts typing,
+        // so they get immediate feedback that the input is now valid.
+
+        document.querySelectorAll('.price-input').forEach(function (input, i) {
+            var errors = document.querySelectorAll('.price-error');
+            input.addEventListener('input', function () {
+                errors[i].style.display = 'none';
+            });
+        });
+
+    </script>
+}

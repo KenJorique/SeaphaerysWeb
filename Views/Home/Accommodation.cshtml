@@ -1,0 +1,127 @@
+﻿@model List<Niezken.Models.Ship>
+
+@{
+    ViewData["Title"] = "Accommodation";
+    Layout = "_Layout";
+
+    @* Group ships by name so we only show one card per vessel
+       e.g. MV St. Nicholas appears once even though it has 2 routes *@
+    var uniqueShips = Model
+        .GroupBy(s => s.Name)
+        .Select(g => g.First())
+        .ToList();
+}
+<style>
+    .page-title {
+        color: #0077b6;
+        font-weight: 700;
+        margin-top: 40px;
+        margin-bottom: 5px;
+    }
+
+    /* Ship card — same style as original */
+    .ship-card {
+        border-radius: 15px;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        background: white;
+        border: none;
+        height: 100%;
+    }
+
+        .ship-card:hover {
+            transform: scale(1.03);
+        }
+
+    .ship-img {
+        height: 220px;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    #vessel {
+        color: #03396c;
+    }
+
+    /* View Details button — matches original .btn-blue */
+    .btn-view {
+        background-color: #03396c;
+        color: white;
+        border: 1.5px solid #03396c;
+        border-radius: 8px;
+        padding: 6px 20px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+        .btn-view:hover {
+            background-color: white;
+            color: #03396c;
+        }
+</style>
+
+<div class="mt-2 mb-5">
+
+    @* ===========================
+       PAGE HEADER
+       Title and description for the fleet section
+       =========================== *@
+    <div class="text-center mb-4">
+        <h2 class="page-title">Meet The Fleet</h2>
+        <p class="text-muted">
+            Prices may vary among our vessels depending on your destination
+        </p>
+    </div>
+
+    @* ===========================
+       SHIP CARDS GRID
+       Displays all unique ships in a responsive grid
+       =========================== *@
+    <div class="row g-4">
+        @foreach (var ship in uniqueShips)
+        {
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="ship-card">
+
+                    @* Ship image — uses image path stored in DB
+                       Fallback image from Unsplash if the image fails to load *@
+                    <img src="~/image/@ship.Image"
+                         class="ship-img"
+                         alt="@ship.Name"
+                         onerror="this.src='https://images.unsplash.com/photo-1516495312540-a148643b22d3?w=400'" />
+
+                    @* Card body containing ship name and "View Details" button *@
+                    <div class="card-body text-center p-3">
+                        @* Display ship name *@
+                        <h6 id="vessel" class="fw-bold mb-3">@ship.Name</h6>
+
+                        @* Button linking to AccommodationDetails page
+                           Passes RouteId so the details page can look up all routes for this ship *@
+                        <a asp-controller="Home"
+                           asp-action="AccommodationDetails"
+                           asp-route-id="@ship.RouteId"
+                           class="btn-view">
+                            View Details
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        }
+
+        @* ===========================
+           EMPTY STATE
+           Displayed if there are no ships in the list
+           =========================== *@
+        @if (!uniqueShips.Any())
+        {
+            <div class="col-12 text-center text-muted py-5">
+                <p>No vessels available at the moment.</p>
+            </div>
+        }
+    </div>
+
+</div>

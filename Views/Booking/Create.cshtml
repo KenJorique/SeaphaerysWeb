@@ -1,0 +1,61 @@
+﻿@model Niezken.Models.ShipViewModel
+
+<h2>Book Cruise</h2>
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="card p-4 shadow">
+
+    <!-- ===================== SHIP SUMMARY ===================== -->
+    <!-- Ship name -->
+    <h4>@Model.Name</h4>
+
+    <!-- Route information -->
+    <p>
+        <strong>Route:</strong> @Model.Route
+    </p>
+
+    <!-- Price display -->
+    <p>
+        <strong>Price:</strong> @Model.Price
+    </p>
+
+    <!-- ===================== BOOKING FORM ===================== -->
+    <!-- Form submits booking to Create action -->
+    <form asp-action="Create" method="post">
+
+        <!-- Hidden inputs to pass ship data to backend -->
+        <!-- Ship ID -->
+        <input type="hidden" name="shipId" value="@Model.Id" />
+
+        <!-- Ship name -->
+        <input type="hidden" name="shipName" value="@Model.Name" />
+
+        <!-- Route -->
+        <input type="hidden" name="route" value="@Model.Route" />
+
+        <!-- Price -->
+        <input type="hidden" name="price" value="@Model.Price" />
+
+        <!-- ===================== TRAVEL DATE INPUT ===================== -->
+        <div class="mb-3">
+
+            <!-- Label for date -->
+            <label>Travel Date</label>
+
+            <!-- Required date input -->
+            <input type="date"
+                   name="travelDate"
+                   class="form-control"
+                   required />
+        </div>
+
+        <!-- ===================== SUBMIT BUTTON ===================== -->
+        <button class="btn btn-success">
+            Confirm Booking
+        </button>
+
+    </form>
+
+</div>

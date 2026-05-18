@@ -1,0 +1,280 @@
+﻿@model IEnumerable<Niezken.Models.Booking>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+ 
+    Layout = "_AdminLayout";
+
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+
+.admin-card{
+border:none;
+border-radius:15px;
+padding:25px;
+color:white;
+transition:.3s;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.admin-card:hover{
+transform:translateY(-5px);
+}
+
+.bg-users{
+background:linear-gradient(45deg,#0077b6,#00b4d8);
+}
+
+.bg-bookings{
+background:linear-gradient(45deg,#2a9d8f,#52b788);
+}
+
+.bg-active{
+background:linear-gradient(45deg,#f4a261,#e76f51);
+}
+
+    .bg-inactive {
+        background: linear-gradient(45deg,#e63946,#ff6b6b);
+    }
+
+.section-title{
+color:#0077b6;
+font-weight:700;
+margin-bottom:30px;
+}
+
+.table-container{
+background:white;
+border-radius:15px;
+padding:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.chart-card{
+background:white;
+border-radius:15px;
+padding:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+</style>
+
+<div class="container mt-4">
+
+    <!-- ===================== PAGE TITLE ===================== -->
+    <h2 class="section-title">Admin Dashboard</h2>
+
+    <!-- ===================== SYSTEM STATISTICS ===================== -->
+    <div class="row g-4 mb-4">
+
+        <!-- Total Users -->
+        <div class="col-md-3">
+            <div class="admin-card bg-users text-center">
+                <h3>@ViewBag.TotalUsers</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+
+        <!-- Active Users -->
+        <div class="col-md-3">
+            <div class="admin-card bg-active text-center">
+                <h3>@ViewBag.ActiveUsers</h3>
+                <p>Active Passengers</p>
+            </div>
+        </div>
+
+        <!-- Total Bookings -->
+        <div class="col-md-3">
+            <div class="admin-card bg-bookings text-center">
+                <h3>@ViewBag.TotalBookings</h3>
+                <p>Total Bookings</p>
+            </div>
+        </div>
+
+        <!-- Inactive Users -->
+        <div class="col-md-3">
+            <div class="admin-card bg-inactive text-center">
+                <h3>@ViewBag.InactiveUsers</h3>
+                <p>Inactive Passengers</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================== ANALYTICS CHARTS ===================== -->
+    <div class="row mb-5">
+
+        <!-- Bookings Per Month Chart -->
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h5 class="mb-3">Bookings Per Month</h5>
+
+                <!-- Canvas for Chart.js -->
+                <canvas id="bookingChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Users Registered Per Month Chart -->
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h5 class="mb-3">Users Registered Per Month</h5>
+
+                <!-- Canvas for Chart.js -->
+                <canvas id="userChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================== POPULAR ROUTES ===================== -->
+    <div class="chart-card mb-5">
+
+        <h5 class="mb-3">Routes</h5>
+
+        <table class="table table-striped">
+
+            <!-- Table header -->
+            <thead class="table-dark">
+                <tr>
+                    <th>Route</th>
+                    <th>Total Bookings</th>
+                </tr>
+            </thead>
+
+            <!-- Table body -->
+            <tbody>
+
+                <!-- Loop through popular routes -->
+                @foreach (var route in ViewBag.PopularRoutes)
+                {
+                    <tr>
+                        <td>@route.Route</td>
+                        <td>@route.Count</td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- ===================== RECENT BOOKINGS ===================== -->
+    <div class="table-container">
+
+        <h4 class="mb-3">Recent Bookings</h4>
+
+        <table class="table table-striped">
+
+            <!-- Table header -->
+            <thead class="table-dark">
+                <tr>
+                    <th>Passenger</th>
+                    <th>Ship</th>
+                    <th>Travel Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <!-- Table body -->
+            <tbody>
+
+                <!-- Loop through recent bookings -->
+                @foreach (var booking in Model)
+                {
+                    <tr>
+
+                        <!-- Passenger email -->
+                        <td>@booking.User.Email</td>
+
+                        <!-- Ship name -->
+                        <td>@booking.ShipName</td>
+
+                        <!-- Travel date (short format) -->
+                        <td>@booking.TravelDate.ToShortDateString()</td>
+
+                        <!-- Booking status with conditional styling -->
+                        <td>
+                            @if (booking.Status == "Booked")
+                            {
+                                <!-- Success badge -->
+                                <span class="badge bg-success">Booked</span>
+                            }
+                            else
+                            {
+                                <!-- Cancelled badge -->
+                                <span class="badge bg-danger">Cancelled</span>
+                            }
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<script>
+
+       // BOOKINGS PER MONTH (BAR CHART)
+    var bookingCtx = document.getElementById('bookingChart');
+
+    new Chart(bookingCtx, {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(Json.Serialize(ViewBag.MonthLabels)),
+            datasets: [{
+                label: 'Bookings',
+                data: @Html.Raw(Json.Serialize(ViewBag.MonthBookings)),
+                backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1,      // show only whole numbers
+                        callback: function(value) { return Number.isInteger(value) ? value : null; }
+                    }
+                }
+            }
+        }
+    });
+
+    // USERS PER MONTH (LINE CHART)
+    var userCtx = document.getElementById('userChart');
+
+    new Chart(userCtx, {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(Json.Serialize(ViewBag.UserMonthLabels)),
+            datasets: [{
+                label: 'Users',
+                data: @Html.Raw(Json.Serialize(ViewBag.UsersPerMonth)),
+               backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1,  // show only whole numbers
+                        callback: function(value) { return Number.isInteger(value) ? value : null; }
+                    }
+                }
+            }
+        }
+    });
+
+</script>

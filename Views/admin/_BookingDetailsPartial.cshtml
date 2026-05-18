@@ -1,0 +1,101 @@
+﻿@model Niezken.Models.Booking
+
+<!-- ========================= -->
+<!-- Trip Details Section -->
+<!-- ========================= -->
+<div style="background:#f8fbff; border-radius:10px; padding:16px; margin-bottom:16px;">
+    <h6 class="fw-bold mb-2" style="color:#03396c;">Trip Details</h6>
+
+    <!-- Ship Name -->
+    <div class="d-flex justify-content-between">
+        <span class="fw-semibold">Ship</span>
+        <span>@Model.ShipName</span>
+    </div>
+
+    <!-- Route -->
+    <div class="d-flex justify-content-between">
+        <span class="fw-semibold">Route</span>
+        <span>@Model.Route</span>
+    </div>
+
+    <!-- Travel Date formatted as "Month dd, yyyy" -->
+    <div class="d-flex justify-content-between">
+        <span class="fw-semibold">Travel Date</span>
+        <span>@Model.TravelDate.ToString("MMMM dd, yyyy")</span>
+    </div>
+
+    <!-- Accommodation Type (optional, may be null) -->
+    <div class="d-flex justify-content-between">
+        <span class="fw-semibold">Accommodation</span>
+        <span>@Model.AccommodationType</span>
+    </div>
+
+    <!-- Base Price per person formatted with thousands separator -->
+    <div class="d-flex justify-content-between">
+        <span class="fw-semibold">Base Price</span>
+        <span>₱@Model.Price.ToString("N0") / person</span>
+    </div>
+
+    <!-- Departure Time (optional) -->
+    <div class="d-flex justify-content-between">
+        <span class="fw-semibold">Departure</span>
+        <span>@Model.DepartureTime</span>
+    </div>
+</div>
+
+<!-- ========================= -->
+<!-- Contact & Payment Section -->
+<!-- ========================= -->
+<div style="background:#f8fbff; border-radius:10px; padding:16px; margin-bottom:16px;">
+    <h6 class="fw-bold mb-2" style="color:#03396c;">Contact & Payment</h6>
+
+    <!-- Passenger Email (nullable) -->
+    <div class="d-flex justify-content-between">
+        <span class="fw-semibold">Email</span>
+        <span>@Model.User?.Email</span>
+    </div>
+
+    <!-- Contact Number -->
+    <div class="d-flex justify-content-between">
+        <span class="fw-semibold">Contact</span>
+        <span>@Model.ContactNumber</span>
+    </div>
+
+    <!-- Total Passengers -->
+    <div class="d-flex justify-content-between">
+        <span class="fw-semibold">Passengers</span>
+        <span>@Model.TotalPassengers</span>
+    </div>
+
+    <!-- Payment Method -->
+    <div class="d-flex justify-content-between">
+        <span class="fw-semibold">Payment</span>
+        <span>@Model.PaymentMethod</span>
+    </div>
+</div>
+
+<!-- ========================= -->
+<!-- Passenger Details Section -->
+<!-- ========================= -->
+<div style="background:#f8fbff; border-radius:10px; padding:16px;">
+    <h6 class="fw-bold mb-2" style="color:#03396c;">Passengers</h6>
+
+    @* Check if Passengers list exists and has items *@
+    @if (Model.Passengers != null && Model.Passengers.Any())
+    {
+        @* Loop through each passenger and display their details *@
+        @for (int i = 0; i < Model.Passengers.Count; i++)
+        {
+            var p = Model.Passengers[i];
+            <div class="d-flex justify-content-between">
+                <span class="fw-semibold">Passenger @(i + 1)</span>
+                <span>@p.FullName, @p.Age yrs, @p.Sex</span>
+            </div>
+        }
+    }
+    else
+    {
+        @* Show a placeholder if no passenger data exists *@
+        <p class="text-muted">No passenger data</p>
+    }
+</div>

@@ -1,0 +1,403 @@
+﻿@model Niezken.Models.Ship
+
+@{
+    ViewData["Title"] = "Add New Ship";
+    Layout = "_AdminLayout";
+
+    @* Ports loaded dynamically from DB via ViewBag.Ports *@
+    var ports = ViewBag.Ports as List<string> ?? new List<string>();
+
+    @* Pre-fill ship name if coming from "Add Route" button on an existing ship *@
+    var prefilledName = ViewBag.ShipName as string ?? "";
+
+    @* Auto-calculate the next RouteId:
+       Get the highest existing RouteId and add 1
+       This is passed from the controller via ViewBag *@
+    int nextRouteId = ViewBag.NextRouteId ?? 1;
+}
+<style>
+    .page-title {
+        color: #03396c;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    /* Centered form card */
+    .form-card {
+        background: white;
+        border-radius: 15px;
+        padding: 32px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        max-width: 700px;
+        margin: 0 auto; /* Center the form card */
+    }
+
+    /* Section headers */
+    .form-section-title {
+        color: #03396c;
+        font-weight: 700;
+        font-size: 0.88rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid #e3f2fd;
+        padding-bottom: 8px;
+        margin-bottom: 18px;
+        margin-top: 24px;
+    }
+
+        .form-section-title:first-of-type {
+            margin-top: 0;
+        }
+
+    .form-label {
+        font-weight: 600;
+        color: #03396c;
+        font-size: 0.9rem;
+    }
+
+    .form-control, .form-select {
+        border: 1.5px solid #d0e8f5;
+        border-radius: 10px;
+        padding: 10px 14px;
+        color: #03396c;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #0077b6;
+            box-shadow: 0 0 0 3px rgba(0,119,182,0.1);
+        }
+
+        /* Highlight invalid fields in red */
+        .form-control.input-error, .form-select.input-error {
+            border-color: #dc3545 !important;
+        }
+
+    /* Price input with ₱ prefix */
+    .price-wrapper {
+        position: relative;
+    }
+
+    .price-prefix {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #03396c;
+        font-weight: 700;
+        pointer-events: none;
+    }
+
+    .price-wrapper .form-control {
+        padding-left: 28px;
+    }
+
+    /* Image preview */
+    .img-preview {
+        width: 100%;
+        max-height: 180px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-top: 10px;
+        display: none;
+    }
+
+    /* Buttons — centered */
+    .btn-save {
+        background-color: #03396c;
+        color: white;
+        border: 1.5px solid #03396c;
+        border-radius: 10px;
+        padding: 11px 35px;
+        font-weight: 700;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+        .btn-save:hover {
+            background-color: white;
+            color: #03396c;
+        }
+
+    .btn-back {
+        background: white;
+        color: #03396c;
+        border: 1.5px solid #03396c;
+        border-radius: 10px;
+        padding: 11px 24px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+        .btn-back:hover {
+            background: #03396c;
+            color: white;
+        }
+
+    /* Error message under fields */
+    .field-error {
+        color: #dc3545;
+        font-size: 0.82rem;
+        margin-top: 4px;
+        display: none;
+    }
+</style>
+
+<div class="mt-2 mb-5">
+
+    @* Page header with back button — centered heading *@
+    <div class="d-flex align-items-center gap-3 mb-4" style="max-width:700px; margin:0 auto;">
+        <a asp-action="Accommodation" class="btn-back">← Back</a>
+        <div>
+            <h2 class="page-title mb-0">Add New Ship / Route</h2>
+            <p class="text-muted small mb-0">Fill in the details for the new vessel or route.</p>
+        </div>
+    </div>
+
+    <div class="form-card">
+
+        <form asp-action="CreateShip"
+              method="post"
+              enctype="multipart/form-data"
+              id="createForm"
+              novalidate>
+
+            @* ---- VESSEL INFORMATION ---- *@
+            <div class="form-section-title">Vessel Information</div>
+
+            @* Ship Name — text with datalist suggestions *@
+            <div class="mb-3" id="section-name">
+                <label class="form-label">Ship Name <span class="text-danger">*</span></label>
+                <input id="nameInput"
+                       asp-for="Name"
+                       class="form-control"
+                       list="shipNameSuggestions"
+                       placeholder="e.g. MV St. Nicholas"
+                       value="@prefilledName" />
+                <datalist id="shipNameSuggestions">
+                    <option value="MV St. Nicholas" />
+                    <option value="MV St. Joseph" />
+                    <option value="MV St. Augustine" />
+                    <option value="MV St. Leo" />
+                    <option value="MV St. John Paul" />
+                    <option value="MV St. Francis" />
+                    <option value="MV St. Peter" />
+                    <option value="MV St. Benedict" />
+                </datalist>
+                <div class="field-error" id="err-name">Ship name is required.</div>
+            </div>
+
+            @* Description *@
+            <div class="mb-3" id="section-desc">
+                <label class="form-label">Description <span class="text-danger">*</span></label>
+                <textarea id="descInput"
+                          asp-for="Description"
+                          class="form-control"
+                          rows="3"
+                          placeholder="Brief description of this vessel..."></textarea>
+                <div class="field-error" id="err-desc">Description is required.</div>
+            </div>
+
+            @* ---- ROUTE INFORMATION ---- *@
+            <div class="form-section-title">Route Information</div>
+
+            @* Route dropdowns — Origin and Destination *@
+            <div class="row g-3 mb-3" id="section-route">
+                <div class="col-md-5">
+                    <label class="form-label">Origin (From) <span class="text-danger">*</span></label>
+                    <select id="originSelect" class="form-select">
+                        <option value="">-- Select --</option>
+                        @foreach (var port in ports)
+                        {
+                            <option value="@port">@port</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-auto d-flex align-items-end pb-2">
+                    <span style="color:#0077b6; font-weight:700; font-size:1.2rem;">→</span>
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label">Destination (To) <span class="text-danger">*</span></label>
+                    <select id="destSelect" class="form-select">
+                        <option value="">-- Select --</option>
+                        @foreach (var port in ports)
+                        {
+                            <option value="@port">@port</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-12">
+                    <div class="field-error" id="err-route" style="display:none;">Please select valid origin and destination.</div>
+                </div>
+
+                @* Departure Time — time picker *@
+                <div class="col-md-6" id="section-time">
+                    <label class="form-label">Departure Time <span class="text-danger">*</span></label>
+                    <input id="timeInput"
+                           type="time"
+                           class="form-control" />
+                    @* Hidden field stores "8:00 PM" format for the DB *@
+                    <input type="hidden" asp-for="DepartureTime" id="timeHidden" />
+                    <div class="field-error" id="err-time">Departure time is required.</div>
+                </div>
+            </div>
+
+            @* Hidden Route field — built from the two dropdowns above on submit *@
+            <input type="hidden" asp-for="Route" id="routeHidden" />
+
+            @* RouteId — hidden and auto-set from controller
+               Groups both directions of the same vessel (e.g. RouteId=1 for
+               MV St. Nicholas Manila→Cebu and Cebu→Manila) *@
+            <input type="hidden" asp-for="RouteId" id="routeIdHidden" value="@nextRouteId" />
+
+            @* ---- PRICING & SCHEDULE ---- *@
+    
+
+            @* ---- IMAGE ---- *@
+            <div class="form-section-title">Ship Image</div>
+
+            <div class="mb-4" id="section-image">
+                <label class="form-label">Upload Image <span class="text-danger">*</span></label>
+                <input type="file"
+                       id="imageInput"
+                       asp-for="ImageFile"
+                       class="form-control"
+                       accept="image/*"
+                       onchange="previewImage(this)" />
+                <div class="field-error" id="err-image">Ship image is required.</div>
+                @* Live preview of selected image *@
+                <img id="imgPreview" class="img-preview" alt="Preview" />
+            </div>
+
+            @* ---- BUTTONS — centered *@
+            <div class="d-flex justify-content-center gap-3">
+                <a asp-action="Accommodation" class="btn-back">Cancel</a>
+                <button type="button" class="btn-save" onclick="submitForm()">
+                    Save Ship
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+
+        // ---- SUBMIT HANDLER ----
+        // Validates all fields, scrolls to first error, then submits
+        function submitForm() {
+            let firstError = null;
+
+            // Helper: mark a field as invalid and record first error
+            function markError(sectionId, inputEl, errorId) {
+                document.getElementById(errorId).style.display = 'block';
+                if (inputEl) inputEl.classList.add('input-error');
+                if (!firstError) firstError = document.getElementById(sectionId);
+            }
+
+            // Helper: clear error on a field
+            function clearError(sectionId, inputEl, errorId) {
+                document.getElementById(errorId).style.display = 'none';
+                if (inputEl) inputEl.classList.remove('input-error');
+            }
+
+            // Validate Ship Name
+            const nameInput = document.getElementById('nameInput');
+            if (!nameInput.value.trim()) {
+                markError('section-name', nameInput, 'err-name');
+            } else {
+                clearError('section-name', nameInput, 'err-name');
+            }
+
+            // Validate Description
+            const descInput = document.getElementById('descInput');
+            if (!descInput.value.trim()) {
+                markError('section-desc', descInput, 'err-desc');
+            } else {
+                clearError('section-desc', descInput, 'err-desc');
+            }
+
+            // Validate Route dropdowns
+            const origin = document.getElementById('originSelect').value;
+            const dest   = document.getElementById('destSelect').value;
+            const routeErr = document.getElementById('err-route');
+
+            if (!origin || !dest || origin === dest) {
+                routeErr.textContent = origin === dest && origin !== ''
+                    ? 'Origin and destination cannot be the same.'
+                    : 'Please select both origin and destination.';
+                routeErr.style.display = 'block';
+                document.getElementById('originSelect').classList.add('input-error');
+                document.getElementById('destSelect').classList.add('input-error');
+                if (!firstError) firstError = document.getElementById('section-route');
+            } else {
+                routeErr.style.display = 'none';
+                document.getElementById('originSelect').classList.remove('input-error');
+                document.getElementById('destSelect').classList.remove('input-error');
+                // Build the route string e.g. "Manila to Cebu"
+                document.getElementById('routeHidden').value = origin + ' to ' + dest;
+            }
+
+            // Validate Price
+            // const priceInput = document.getElementById('priceInput');
+            // if (!priceInput.value || priceInput.value <= 0) {
+            //     markError('section-price', priceInput, 'err-price');
+            // } else {
+            //     clearError('section-price', priceInput, 'err-price');
+            //     // Format as "₱1,500"
+            //     document.getElementById('priceHidden').value = priceInput.value;
+            // }
+
+            // Validate Departure Time
+            const timeInput = document.getElementById('timeInput');
+            if (!timeInput.value) {
+                markError('section-time', timeInput, 'err-time');
+            } else {
+                clearError('section-time', timeInput, 'err-time');
+                // Convert "20:00" → "8:00 PM"
+                document.getElementById('timeHidden').value = formatTime(timeInput.value);
+            }
+
+            // Validate Image — required for new ships
+            const imageInput = document.getElementById('imageInput');
+            if (!imageInput.files || imageInput.files.length === 0) {
+                markError('section-image', imageInput, 'err-image');
+            } else {
+                clearError('section-image', imageInput, 'err-image');
+            }
+
+            // If any errors, scroll to first one and stop
+            if (firstError) {
+                firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            // All good — submit the form
+            document.getElementById('createForm').submit();
+        }
+
+        // Converts "20:00" to "8:00 PM"
+        function formatTime(time24) {
+            const [hours, minutes] = time24.split(':').map(Number);
+            const period = hours >= 12 ? 'PM' : 'AM';
+            const hours12 = hours % 12 || 12;
+            return `${hours12}:${minutes.toString().padStart(2, '0')} ${period}`;
+        }
+
+        // Live preview of selected image
+        function previewImage(input) {
+            const preview = document.getElementById('imgPreview');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+    </script>
+}
